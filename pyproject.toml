@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spsa-lns"
+version = "0.1.0"
+description = "Robust positioning methods for UWB-TDOA local navigation on ESP32-S2"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Elena Makarova"}]
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+spsa-lns = "spsa_lns.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spsa_lns"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
