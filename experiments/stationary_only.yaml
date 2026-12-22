@@ -1,0 +1,26 @@
+name: stationary_only
+cycles: 300
+warmup: 100
+runs: 8
+seed: 2026
+
+trajectories:
+  - stationary
+
+methods:
+  - LM
+  - GD-H
+  - SPSA-H
+  - EKF
+
+scenarios:
+  clean:
+    - {kind: gaussian, sd_m: 0.08}
+
+  outliers_15:
+    - {kind: gaussian, sd_m: 0.08}
+    - {kind: outliers, fraction: 0.15, mean_m: 0.8}
+
+  nlos_bursts:
+    - {kind: gaussian, sd_m: 0.08}
+    - {kind: nlos_bursts, enter_prob: 0.004, mean_dwell_s: 1.5, extra_m: 0.8}
