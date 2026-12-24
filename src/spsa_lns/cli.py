@@ -7,6 +7,7 @@ import click
 @click.group()
 @click.version_option(package_name="spsa-lns")
 def cli() -> None:
+    pass
 
 
 @cli.command()
